@@ -27,7 +27,7 @@ It is designed for coding agents that need a practical "Game Asset Forge" workfl
 
 ## Requirements
 
-- Python 3.11 or newer
+- Python 3.12 for the Windows installer. If Python 3.12 is missing, the installer can download it with [uv](https://docs.astral.sh/uv/getting-started/installation/).
 - Git, if you want to clone or contribute
 - An MCP client that supports stdio servers
 - Optional: Blender 4.x/5.x for the `blender_*` tools and production-quality model screenshots
@@ -77,11 +77,10 @@ cd ASSETMCP
 Create and install the local environment:
 
 ```powershell
-python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install --upgrade pip
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe -m pip install -e .
+.\install.ps1
 ```
+
+The installer reuses a working Python 3.12 `.venv` and moves an incompatible environment to `.venv-backup-*` before creating a replacement. It installs ASSETMCP in editable mode and uses prebuilt wheels for `inflate64` and `pybcj`.
 
 Run the MCP server over stdio:
 
@@ -94,16 +93,6 @@ Or run it directly:
 ```powershell
 .\.venv\Scripts\python.exe -m assetmcp.server
 ```
-
-## Windows Installer Script
-
-This repository includes a convenience installer:
-
-```powershell
-.\install.ps1
-```
-
-It creates `.venv`, installs dependencies, and installs ASSETMCP in editable mode.
 
 ## MCP Client Configuration
 
