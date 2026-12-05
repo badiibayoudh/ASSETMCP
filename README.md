@@ -96,26 +96,31 @@ Or run it directly:
 
 ## MCP Client Configuration
 
-Use this shape in your MCP client config. Update the paths if you cloned the project somewhere else.
+### Cline in VS Code
+
+1. Run `.\install.ps1` from the ASSETMCP repository and wait for `ASSETMCP installed.`
+2. In the Cline sidebar, open **MCP Servers** → **Configure** → **Configure MCP Servers** to edit `cline_mcp_settings.json`. [Cline MCP documentation](https://docs.cline.bot/mcp/mcp-overview)
+3. If the file already has a `mcpServers` object, add the `ASSETMCP` entry alongside your existing servers. Otherwise, paste the complete JSON below. Change the three paths if your checkout is somewhere other than `C:\data\git\ASSETMCP`.
 
 ```json
 {
   "mcpServers": {
     "ASSETMCP": {
-      "command": "C:\\path\\to\\ASSETMCP\\.venv\\Scripts\\python.exe",
-      "args": ["-m", "assetmcp.server"],
+      "command": "C:\\data\\git\\ASSETMCP\\.venv\\Scripts\\python.exe",
+      "args": ["-m", "assetmcp.server", "--transport", "stdio"],
       "env": {
-        "ASSETMCP_LIBRARY_DIR": "C:\\path\\to\\ASSETMCP\\assets",
-        "ASSETMCP_PREVIEW_DIR": "C:\\path\\to\\ASSETMCP\\previews",
-        "ASSETMCP_MAX_DOWNLOAD_MB": "512",
-        "ASSETMCP_BLENDER_PATH": "C:\\Program Files\\Blender Foundation\\Blender 5.1\\blender.exe"
+        "ASSETMCP_LIBRARY_DIR": "C:\\data\\git\\ASSETMCP\\assets",
+        "ASSETMCP_PREVIEW_DIR": "C:\\data\\git\\ASSETMCP\\previews",
+        "ASSETMCP_MAX_DOWNLOAD_MB": "512"
       }
     }
   }
 }
 ```
 
-A ready-to-edit example is included at [assetmcp.mcp.example.json](assetmcp.mcp.example.json).
+Save the file and check that `ASSETMCP` shows tools such as `search_assets` under **MCP Servers**. Cline starts the local server from the configured command.
+
+For Blender in a custom location, add `ASSETMCP_BLENDER_PATH` under `env` with the full path to `blender.exe`. A template with placeholder paths is available at [assetmcp.mcp.example.json](assetmcp.mcp.example.json).
 
 ## Configuration
 
